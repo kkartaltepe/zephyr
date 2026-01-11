@@ -15,6 +15,7 @@ family:
     socs:
     - name: mk22f51212
     - name: mk22f12
+    - name: mk20dx256
   - name: ke1xf
     socs:
     - name: mke18f16

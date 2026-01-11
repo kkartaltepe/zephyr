@@ -1,0 +1,195 @@
+/*
+ * Copyright 2023 Daniel DeGrasse
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <nxp/nxp_k2x.dtsi>
+
+#include <freq.h>
+#include <mem.h>
+
+/ {
+	soc {
+		// /delete-node/ uart@4006c000;
+		// /delete-node/ uart@4006d000;
+		// /delete-node/ ftm@400b9000;
+
+		lptmr0: lptmr@40040000 {
+			compatible = "nxp,lptmr";
+			reg = <0x40040000 0x1000>;
+			interrupts = <85 0>;
+			clock-frequency = <DT_FREQ_M(25)>;
+			prescale-glitch-filter-bypass;
+			clk-source = <1>;
+			resolution = <16>;
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x1038 0>;
+			status = "disabled";
+		};
+
+		adc1: adc@400bb000 {
+			compatible = "nxp,kinetis-adc16";
+			reg = <0x400bb000 0x70>;
+			interrupts = <58 0>;
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x1030 27>;
+			status = "disabled";
+			#io-channel-cells = <1>;
+		};
+
+		cmp0: cmp@40073000 {
+			compatible = "nxp,kinetis-acmp";
+			reg = <0x40073000 0x8>;
+			interrupts = <59 0>;
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x1034 19>;
+			status = "disabled";
+		};
+		cmp1: cmp@40073008 {
+			compatible = "nxp,kinetis-acmp";
+			reg = <0x40073008 0x8>;
+			interrupts = <60 0>;
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x1034 19>;
+			status = "disabled";
+		};
+		cmp2: cmp@40073010 {
+			compatible = "nxp,kinetis-acmp";
+			reg = <0x40073010 0x8>;
+			interrupts = <61 0>;
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x1034 19>;
+			status = "disabled";
+		};
+
+		edma0: dma-controller@40008000 {
+			#dma-cells = <2>;
+			compatible = "nxp,mcux-edma";
+			nxp,version = <2>;
+			dma-channels = <16>;
+			dma-requests = <64>;
+			nxp,mem2mem;
+			reg = <0x40008000 0x1000>,
+			      <0x40021000 0x1000>;
+			interrupts = <0 0>, <1 0>, <2 0>, <3 0>,
+				     <4 0>, <5 0>, <6 0>, <7 0>,
+				     <8 0>, <9 0>, <10 0>, <11 0>,
+				     <12 0>, <13 0>, <14 0>, <15 0>,
+				     <16 0>;
+			clocks = <&sim KINETIS_SIM_DMA_CLK 0x1040 1>,
+				 <&sim KINETIS_SIM_DMAMUX_CLK 0x103C 1>;
+			status = "disabled";
+		};
+
+		pit0: pit@40037000 {
+			compatible = "nxp,pit";
+			reg = <0x40037000 0x1000>;
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x103c 23>;
+			status = "disabled";
+			max-load-value = <0xffffffff>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			pit0_channel0: pit0_channel@0 {
+				compatible = "nxp,pit-channel";
+				reg = <0>;
+				interrupts = <68 0>;
+				status = "disabled";
+			};
+
+			pit0_channel1: pit0_channel@1 {
+				compatible = "nxp,pit-channel";
+				reg = <1>;
+				interrupts = <69 0>;
+				status = "disabled";
+			};
+
+			pit0_channel2: pit0_channel@2 {
+				compatible = "nxp,pit-channel";
+				reg = <2>;
+				interrupts = <70 0>;
+				status = "disabled";
+			};
+
+			pit0_channel3: pit0_channel@3 {
+				compatible = "nxp,pit-channel";
+				reg = <3>;
+				interrupts = <71 0>;
+				status = "disabled";
+			};
+		};
+
+		crc: crc@40032000 {
+			compatible = "nxp,crc";
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x103C 18>;
+			reg = <0x40032000 0x1000>;
+			status = "disabled";
+		};
+
+	};
+
+	// TODO: i2s(sai),tsi(touch sense),usb(DCD),timers(CMT (carrier
+	// modulator),PBD(programmable delay block))
+
+};
+
+&ftfe {
+	compatible = "nxp,ftfl"; // all soc_flash_mcux.c just different DT_DRV_COMPAT
+};
+
+&rtc {
+	compatible = "nxp,rtc"; // Hopefully this driver works?
+	interrupts = <66 0>, <67 0>;
+	interrupt-names = "alarm", "seconds";
+	clock-frequency = <32768>;
+	prescaler = <32768>;
+	status = "disabled";
+
+	counter_rtc: counter-rtc {
+		compatible = "zephyr,rtc-counter";
+		alarms-count = <1>;
+		status = "disabled";
+	};
+};
+
+&rnga {
+	status = "disabled";
+};
+&adc0 {
+	interrupts = <57 0>;
+};
+&dac0 {
+	interrupts = <81 0>;
+};
+&ftm0 {
+	interrupts = <61 0>;
+};
+&ftm1 {
+	interrupts = <62 0>;
+};
+&ftm2 {
+	interrupts = <63 0>;
+};
+&uart0 {
+	interrupts = <45 0>, <46 0>;
+};
+&uart1 {
+	interrupts = <47 0>, <48 0>;
+};
+&uart2 {
+	interrupts = <49 0>, <50 0>;
+};
+&gpioa {
+	interrupts = <87 2>;
+};
+&gpiob {
+	interrupts = <88 2>;
+};
+&gpioc {
+	interrupts = <89 2>;
+};
+&gpiod {
+	interrupts = <90 2>;
+};
+&gpioe {
+	interrupts = <91 2>;
+};
+&usbotg {
+	interrupts = <73 1>;
+};

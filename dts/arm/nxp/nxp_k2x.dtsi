@@ -346,6 +346,7 @@
 			compatible = "nxp,kinetis-adc16";
 			reg = <0x4003b000 0x70>;
 			interrupts = <39 0>;
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x103C 27>;
 			status = "disabled";
 			#io-channel-cells = <1>;
 		};
@@ -354,6 +355,7 @@
 			compatible = "nxp,kinetis-dac";
 			reg = <0x4003f000 0x1000>;
 			interrupts = <56 0>;
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x102C 12>;
 			voltage-reference = <1>;
 			status = "disabled";
 			#io-channel-cells = <1>;
@@ -363,6 +365,7 @@
 			compatible = "nxp,kinetis-dac";
 			reg = <0x40028000 0x1000>;
 			interrupts = <72 0>;
+			clocks = <&sim KINETIS_SIM_BUS_CLK 0x102C 13>;
 			voltage-reference = <1>;
 			status = "disabled";
 			#io-channel-cells = <1>;
