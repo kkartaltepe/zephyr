@@ -1,0 +1,27 @@
+#
+# Copyright (c) 2020, Bernhard Kraemer
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+identifier: teensy32
+name: PJRC TEENSY32
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 64
+flash: 256
+supported:
+  - adc
+  - dac
+  - dma
+  - counter
+  - flash
+  - gpio
+  - i2c
+  - pwm
+  - spi
+  - usb_device
+  - watchdog

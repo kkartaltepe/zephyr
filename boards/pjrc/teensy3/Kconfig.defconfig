@@ -1,0 +1,13 @@
+#
+# Copyright (c) 2020, Bernhard Kraemer
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+if BOARD_TEENSY32
+
+config BUILD_OUTPUT_HEX
+	bool
+	default y
+
+endif # BOARD_TEENSY32

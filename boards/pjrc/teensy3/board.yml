@@ -1,0 +1,6 @@
+boards:
+  - name: teensy32
+    full_name: Teensy 3.2
+    vendor: pjrc
+    socs:
+      - name: mk20dx256

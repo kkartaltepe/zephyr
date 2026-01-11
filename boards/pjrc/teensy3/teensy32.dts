@@ -1,0 +1,112 @@
+/*
+ * Copyright (c) 2020, Bernhard Kraemer
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <freq.h>
+#include <mem.h>
+
+#include <nxp/nxp_k20dx256vlh7.dtsi>
+#include "teensy32-pinctrl.dtsi" // Order matters
+#include <zephyr/dt-bindings/pwm/pwm.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	model = "PJRC TEENSY 3.2 board";
+	compatible = "nxp,mk20dx256";
+
+	aliases {
+		led0 = &board_led;
+	};
+
+	chosen {
+		zephyr,flash = &flash0;
+		zephyr,sram = &sram0;
+		// zephyr,uart-mcumgr = &uart1;
+		zephyr,console = &uart0; /* Teensy Pins 0(RX1) 1(TX1) */
+		zephyr,shell-uart = &uart0;
+		zephyr,uarg-pipe = &uart0;
+		// zephyr,canbus = &flexcan1; /* Teensy Pins 23(CRX1) 22(CTX1) */
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		board_led: led-1 {
+			gpios = <&gpioc 5 GPIO_ACTIVE_HIGH>;
+			label = "User LED Pin 13";
+		};
+	};
+};
+
+&sim {
+        pllfll-select = <KINETIS_SIM_PLLFLLSEL_MCGPLLCLK>;
+        er32k-select = <KINETIS_SIM_ER32KSEL_RTC>;
+};
+
+&flash0 {
+	reg = <0 DT_SIZE_K(256)>;
+        partitions {
+                compatible = "fixed-partitions";
+                #address-cells = <1>;
+                #size-cells = <1>;
+
+                /*
+                 * Partition sizes must be aligned
+                 * to the flash memory sector size of 2KB.
+                 */
+                boot_partition: partition@0 {
+                        label = "mcuboot";
+                        reg = <0x00000000 DT_SIZE_K(64)>;
+                        read-only;
+                };
+
+                slot0_partition: partition@10000 {
+                        label = "image-0";
+                        reg = <0x00010000 DT_SIZE_K(64)>;
+                };
+
+                slot1_partition: partition@3D800 {
+                        label = "image-1";
+                        reg = <0x0003D800 DT_SIZE_K(64)>;
+                };
+
+                storage_partition: partition@6B000 {
+                        label = "storage";
+                        reg = <0x0006B000 DT_SIZE_K(64)>;
+                };
+        };
+};
+
+&edma0 {
+	// status = "okay";
+};
+
+&uart0 {
+	status = "okay";
+	pinctrl-0 = <&uart0_default>;
+	pinctrl-names = "default";
+};
+
+&gpioa {
+	status = "okay";
+};
+&gpiob {
+	status = "okay";
+};
+&gpioc {
+	status = "okay";
+};
+&gpiod {
+	status = "okay";
+};
+&gpioe {
+	status = "okay";
+};
+
+&systick {
+	status = "okay";
+};

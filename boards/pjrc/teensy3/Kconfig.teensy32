@@ -1,0 +1,10 @@
+#
+# Copyright (c) 2020, Bernhard Kraemer
+# Copyright 2024 NXP
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config BOARD_TEENSY32
+	select SOC_PART_NUMBER_MK20DX256VLH7
+	select SOC_MK20DX256
